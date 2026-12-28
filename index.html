@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuri’s New Year tree</title>
+  <meta name="description" content="The New Year portfolio of Sevjid “Yuri” Tserendondov, a junior full-stack developer in Ulaanbaatar. Three web apps hang on one tree.">
+  <meta name="theme-color" content="#a81129">
+  <script>document.documentElement.classList.add('js')</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Yeseva+One&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <!--
+    HOW TO EDIT
+    • Text: change it right here.
+    • Colors: the top of css/style.css (page) and COLORS in js/main.js (tree and baubles).
+    • Pictures: files in assets/shots/. The baubles use small copies in js/pictures.js,
+      so if you swap a screenshot, that copy has to be made again too.
+    • The countdown always points at the next New Year in Ulaanbaatar. Nothing to update.
+  -->
+</head>
+<body>
+<a class="skip" href="#linksy">Skip to projects</a>
+
+<canvas class="scene" data-scene aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="top__name" href="#top">Yuri</a>
+  <nav aria-label="Main">
+    <a href="#linksy">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <button type="button" class="lamp" data-lights aria-pressed="false">Lights off</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ TOP OF THE TREE ============ -->
+  <section class="sec sec--hero" id="top" data-sec="top" aria-labelledby="hello">
+    <div class="in">
+      <div class="text">
+        <p class="greet"><span lang="mn">Шинэ жилийн мэнд!</span> Happy New Year!</p>
+        <h1 id="hello">Hi, I’m Yuri.</h1>
+        <p class="lead">I’m a junior full-stack developer in Ulaanbaatar. I build web apps, front to back, and I hung three of them on this tree.</p>
+        <p class="row"><a class="btn" href="#linksy">Climb down the tree</a><a class="btn btn--line" href="#contact">Write to me</a></p>
+        <div class="count" data-count role="timer" aria-live="off">
+          <p class="count__nums"><span><b data-d>0</b>days</span><span><b data-h>00</b>hours</span><span><b data-m>00</b>minutes</span><span><b data-s>00</b>seconds</span></p>
+          <p class="count__label">until <span data-year>the New Year</span> in Ulaanbaatar</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LINKSY ============ -->
+  <section class="sec" id="linksy" data-sec="linksy" aria-labelledby="linksy-title">
+    <div class="in">
+      <div class="text">
+        <h2 id="linksy-title">Linksy</h2>
+        <p class="lead">A social network I built on my own.</p>
+        <p>People post photos and stories, follow each other, comment, and search by hashtag. They can sign in with a password, Google, a two-step code or a passkey.</p>
+        <p class="made"><b>Built with</b> Next.js, TypeScript, PostgreSQL, Prisma</p>
+        <div class="picks" data-picks="linksy" aria-label="Screens to show in the bauble" role="group">
+          <button type="button" aria-pressed="true" data-pic="linksy-home"><img src="assets/shots/linksy-home.webp" width="1600" height="1000" alt="Home page"></button>
+          <button type="button" aria-pressed="false" data-pic="linksy-signin"><img src="assets/shots/linksy-signin.webp" width="1800" height="1125" alt="Sign-in page"></button>
+          <button type="button" aria-pressed="false" data-pic="linksy-signup-phone"><img src="assets/shots/linksy-signup-phone.webp" width="780" height="1688" alt="Sign-up on a phone"></button>
+        </div>
+        <p class="row"><button type="button" class="btn" data-open="linksy">See it full size</button><a class="btn btn--line" href="https://github.com/tsedo099/linksy" target="_blank" rel="noopener">Code on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NULMIS ============ -->
+  <section class="sec sec--right" id="nulmis" data-sec="nulmis" aria-labelledby="nulmis-title">
+    <div class="in">
+      <div class="text">
+        <h2 id="nulmis-title">Nulmis</h2>
+        <p class="lead">A chat platform, built with a team.</p>
+        <p>Group and direct messages arrive in real time. There are voice and video calls, an AI chatbot beside every conversation, and paid plans.</p>
+        <p class="made"><b>Built with</b> React, Fastify, Socket.IO, PostgreSQL, Redis</p>
+        <div class="picks" data-picks="nulmis" aria-label="Screens to show in the bauble" role="group">
+          <button type="button" aria-pressed="true" data-pic="nulmis-chat"><img loading="lazy" src="assets/shots/nulmis-chat.webp" width="1800" height="1125" alt="Group chat"></button>
+          <button type="button" aria-pressed="false" data-pic="nulmis-friends"><img loading="lazy" src="assets/shots/nulmis-friends.webp" width="1800" height="1125" alt="Friends page"></button>
+          <button type="button" aria-pressed="false" data-pic="nulmis-chat-phone"><img loading="lazy" src="assets/shots/nulmis-chat-phone.webp" width="780" height="1688" alt="Group chat on a phone"></button>
+        </div>
+        <p class="row"><button type="button" class="btn" data-open="nulmis">See it full size</button><a class="btn btn--line" href="https://github.com/tsedo099/nulmis" target="_blank" rel="noopener">Code on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DRAGON DANCE ============ -->
+  <section class="sec" id="dragon" data-sec="dragon" aria-labelledby="dragon-title">
+    <div class="in">
+      <div class="text">
+        <h2 id="dragon-title">Dragon Dance</h2>
+        <p class="lead">One restaurant, four apps that work together.</p>
+        <p>A customer orders, the cashier takes payment, a driver delivers, and the owner sees it all. I worked on it full-stack in a team.</p>
+        <p class="made"><b>Built with</b> React, Express, GraphQL, MySQL</p>
+        <div class="picks" data-picks="dragon" aria-label="Screens to show in the bauble" role="group">
+          <button type="button" aria-pressed="true" data-pic="dragon-menu"><img loading="lazy" src="assets/shots/dragon-menu.webp" width="1800" height="1110" alt="Customer menu"></button>
+          <button type="button" aria-pressed="false" data-pic="dragon-cashier"><img loading="lazy" src="assets/shots/dragon-cashier.webp" width="1800" height="1125" alt="Cashier screen"></button>
+          <button type="button" aria-pressed="false" data-pic="dragon-delivery-phone"><img loading="lazy" src="assets/shots/dragon-delivery-phone.webp" width="780" height="1688" alt="Driver app with a map"></button>
+          <button type="button" aria-pressed="false" data-pic="dragon-admin"><img loading="lazy" src="assets/shots/dragon-admin.webp" width="1800" height="1125" alt="Owner dashboard"></button>
+        </div>
+        <p class="row"><button type="button" class="btn" data-open="dragon">See it full size</button><a class="btn btn--line" href="https://github.com/tsedo099/DRAGON-DANCE-RESTAURANT" target="_blank" rel="noopener">Code on GitHub</a></p>
+        <p class="note">All three are real apps. The names, orders and numbers in the pictures are sample data.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="sec sec--right" id="about" data-sec="about" aria-labelledby="about-title">
+    <div class="in">
+      <div class="text">
+        <h2 id="about-title">About me</h2>
+        <img class="flat" src="assets/dusk.jpg" width="612" height="612" alt="Yuri sitting on a rooftop at dusk under the moon">
+        <p class="lead">I’m Sevjid Tserendondov. Everyone calls me Yuri.</p>
+        <p>I studied web design and full-stack web development. I’ve built one app alone and two with a team, so I know how to finish something myself and how to share the work. I speak Mongolian and English.</p>
+        <dl>
+          <div><dt>Front end</dt><dd>JavaScript, React, Next.js, HTML, CSS</dd></div>
+          <div><dt>Back end</dt><dd>Node.js, some Python</dd></div>
+          <div><dt>Databases</dt><dd>PostgreSQL, MySQL, MongoDB</dd></div>
+          <div><dt>Tools</dt><dd>Docker, Git, GitHub, Figma</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ UNDER THE TREE ============ -->
+  <section class="sec sec--last" id="contact" data-sec="contact" aria-labelledby="contact-title">
+    <div class="in">
+      <div class="text">
+        <h2 id="contact-title">Hiring in <span data-hire>the New Year</span>?</h2>
+        <p class="lead">I’m looking for my first job on a team. Write to me, I’d love to hear about yours.</p>
+        <a class="mail" href="mailto:yyuri4622@gmail.com" data-email>yyuri4622@gmail.com</a>
+        <p class="row"><button type="button" class="btn" data-copy>Copy email and open the present</button><a class="btn btn--line" href="https://github.com/tsedo099" target="_blank" rel="noopener">GitHub</a></p>
+        <p class="sr" role="status" data-status></p>
+        <p class="foot">© <span data-now>2026</span> Sevjid Tserendondov. <a href="#top">Back to the star</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="zoom" data-zoom aria-label="Screens, full size">
+  <button type="button" class="btn" data-close>Close</button>
+  <img alt="">
+</dialog>
+
+<script src="js/vendor/three.min.js"></script>
+<script src="js/pictures.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
