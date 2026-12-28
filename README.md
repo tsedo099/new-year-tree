@@ -13,7 +13,6 @@ The baubles show real screens from the apps. The names, orders and numbers in th
 ## Try it
 
 - Click a small picture to change what a bauble shows, or click the bauble to see the screen full size.
-- **Lights off** leaves only the lights on the tree.
 - Copy the email at the bottom to open the present.
 - The clock counts down to New Year in Ulaanbaatar.
 

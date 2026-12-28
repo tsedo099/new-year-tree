@@ -4,7 +4,7 @@
    ========================================================= */
 :root {
   color-scheme: dark;
-  --red: #a81129;          /* the room. Keep it equal to COLORS.room in js/main.js */
+  --room: #2a0610;         /* the room. Keep it equal to COLORS.room in js/main.js */
   --deep: #6d0a1b;
   --cream: #fff4e3;
   --gold: #ffd58a;
@@ -13,7 +13,7 @@
   --gut: max(20px, 5vw);
 }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-behavior: smooth; background: var(--red); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; background: var(--room); -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--cream); font: 400 18px/1.55 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, p, dl, dd { margin: 0; }
 h1, h2 { font-family: var(--display); font-weight: 400; line-height: .98; letter-spacing: -.015em; }
@@ -27,19 +27,17 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ---------- the scene ---------- */
 .scene { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
-.vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 42%, transparent 52%, rgb(60 2 14 / .55)); }
+.vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(120% 95% at 50% 42%, transparent 52%, rgb(10 1 4 / .6)); }
 .no3d .scene { display: none; }
 
 /* ---------- top bar ---------- */
 .top { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px var(--gut); pointer-events: none; }
-.top::before { content: ""; position: absolute; inset: 0 0 -46px; z-index: -1; background: linear-gradient(rgb(96 6 22 / .62), rgb(96 6 22 / .3) 55%, transparent); }
-.top a, .top button { pointer-events: auto; text-shadow: 0 0 12px rgb(70 2 14 / .75), 0 1px 3px rgb(70 2 14 / .6); }
+.top::before { content: ""; position: absolute; inset: 0 0 -46px; z-index: -1; background: linear-gradient(rgb(28 3 10 / .7), rgb(28 3 10 / .34) 55%, transparent); }
+.top a, .top button { pointer-events: auto; text-shadow: 0 0 12px rgb(20 2 7 / .8), 0 1px 3px rgb(20 2 7 / .7); }
 .top__name { font: 400 26px/1 var(--display); text-decoration: none; }
-.top nav { display: flex; align-items: center; gap: clamp(2px, 1.2vw, 14px); }
+.top nav { margin-right: -10px; display: flex; align-items: center; gap: clamp(2px, 1.2vw, 14px); }
 .top nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-weight: 500; text-decoration: none; }
 .top nav a:hover { color: var(--gold); }
-.lamp { flex: none; min-height: 40px; white-space: nowrap; padding: 0 16px; border: 1.5px solid rgb(255 244 227 / .55); border-radius: 99px; background: none; font-weight: 500; font-size: 16px; }
-.top .lamp:hover, .top .lamp[aria-pressed="true"] { background: var(--cream); border-color: var(--cream); color: var(--deep); text-shadow: none; }
 
 /* ---------- sections: the text holds still while the camera arrives ---------- */
 main { position: relative; pointer-events: none; }
@@ -61,7 +59,7 @@ h2 { font-size: clamp(50px, 6vw, 96px); }
 .row { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border: 2px solid var(--cream); border-radius: 99px; background: var(--cream); color: var(--deep); font-weight: 600; text-decoration: none; transition: background-color .2s, border-color .2s, color .2s; }
 .btn:hover { background: var(--gold); border-color: var(--gold); }
-.btn--line { background: rgb(109 10 27 / .35); color: var(--cream); }
+.btn--line { background: rgb(60 6 20 / .45); color: var(--cream); }
 .btn--line:hover { background: var(--cream); border-color: var(--cream); color: var(--deep); }
 
 /* countdown */
@@ -73,7 +71,7 @@ h2 { font-size: clamp(50px, 6vw, 96px); }
 
 /* small pictures that change what the bauble shows */
 .picks { display: flex; gap: 10px; }
-.picks button { height: 72px; padding: 0; border: 3px solid transparent; border-radius: 12px; background: #14060a; overflow: hidden; transition: border-color .2s, transform .2s; }
+.picks button { height: 72px; padding: 0; border: 3px solid rgb(255 244 227 / .2); border-radius: 12px; background: #14060a; overflow: hidden; transition: border-color .2s, transform .2s; }
 .picks img { width: auto; max-width: none; height: 66px; border-radius: 9px; }
 .picks button:hover { transform: translateY(-3px); }
 .picks button[aria-pressed="true"] { border-color: var(--gold); }
@@ -101,13 +99,12 @@ dt { font-weight: 600; color: var(--gold); }
   body { font-size: 17px; }
   .in { align-items: end; padding: 70px 20px 26px; }
   .text, .sec--hero .text, .sec--right .text, .sec--last .text { position: relative; width: 100%; max-width: 620px; gap: 13px; justify-self: start; }
-  .text::before { content: ""; position: absolute; inset: -86px -100vw -26px; z-index: -1; background: linear-gradient(transparent, rgb(112 9 27 / .86) 104px, rgb(100 8 24 / .97) 260px); }
+  .text::before { content: ""; position: absolute; inset: -86px -100vw -26px; z-index: -1; background: linear-gradient(transparent, rgb(38 5 14 / .86) 104px, rgb(32 4 12 / .97) 260px); }
   .in { overflow: clip; }
   h1 { font-size: clamp(50px, 15.5vw, 96px); }
   h2 { font-size: clamp(42px, 11.5vw, 76px); }
   .top { padding: 8px 20px; }
   .top nav a { padding: 0 8px; }
-  .lamp { padding: 0 12px; }
   .picks button { height: 58px; }
   .picks img { height: 52px; }
   .btn { min-height: 48px; padding: 0 18px; }
@@ -116,7 +113,6 @@ dt { font-weight: 600; color: var(--gold); }
 }
 @media (max-width: 480px) {
   .top nav a { font-size: 16px; padding: 0 6px; }
-  .lamp { font-size: 15px; }
   .row .btn { flex: 1 1 auto; }
   .count__nums { justify-content: space-between; }
   .greet { font-size: 17px; }
@@ -124,7 +120,6 @@ dt { font-weight: 600; color: var(--gold); }
 @media (max-width: 380px) {
   .top__name { font-size: 23px; }
   .top nav a { padding: 0 4px; }
-  .lamp { margin-left: 5px; padding: 0 10px; }
   .btn { padding: 0 13px; font-size: 16px; }
 }
 /* short phones: smaller text, so the tree still shows */

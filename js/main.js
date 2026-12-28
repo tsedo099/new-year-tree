@@ -7,7 +7,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const COLORS = {
-    room: '#a81129', night: '#2a0610',
+    room: '#2a0610',
     pineDark: '#04231c', pine: '#0f5a3c', pineTip: '#3f9a5f', snow: '#fdf3ee',
     linksy: '#7b3df5', nulmis: '#22b7ee', dragon: '#ffab14',
     gold: '#f4b64a', light: '#ffce7d',
@@ -67,14 +67,6 @@
   $$('[data-open]').forEach(b => b.addEventListener('click', () => openPicture(b.dataset.open)));
   zoom.addEventListener('click', () => zoom.close());
 
-  /* room lights */
-  const lamp = $('[data-lights]');
-  lamp.addEventListener('click', () => {
-    const off = lamp.getAttribute('aria-pressed') !== 'true';
-    lamp.setAttribute('aria-pressed', off);
-    if (scene3d) scene3d.night(off);
-  });
-
   /* copy email */
   const copy = $('[data-copy]');
   const email = $('[data-email]').textContent.trim();
@@ -120,22 +112,20 @@
 
     const TOP = 16;
     const radiusAt = y => 0.3 + (TOP - y) * 0.31;
-    const room = col(COLORS.room);
-    const roomNight = col(COLORS.night);
-    const fogColor = room.clone();
+    const fogColor = col(COLORS.room);
     scene.background = fogColor;
     scene.fog = new T.Fog(fogColor, 10, 40);
 
     const U = {                     // shared by the custom shaders
-      uTime: { value: 0 }, uNight: { value: 0 }, uOn: { value: reduced ? 1 : 0 },
+      uTime: { value: 0 }, uOn: { value: reduced ? 1 : 0 },
       uFog: { value: fogColor }, uNear: { value: 10 }, uFar: { value: 40 }, uPx: { value: 1 },
     };
 
     /* ---------- light ---------- */
-    const key = new T.DirectionalLight('#fff1dc', 2.6);
+    const key = new T.DirectionalLight('#fff1dc', 0.18);
     const keyDir = new T.Vector3(-0.55, 0.75, 0.6).normalize();
     scene.add(key, key.target);
-    const fill = new T.HemisphereLight('#ffe9d6', '#7c1020', 0.9);
+    const fill = new T.HemisphereLight('#ffe9d6', '#7c1020', 0.12);
     scene.add(fill);
 
     /* what the shiny things reflect: a red room, a big window, a few lamps */
@@ -234,7 +224,7 @@
           gl_Position = projectionMatrix * v;
         }`,
       fragmentShader: `
-        uniform vec3 uKey, uDark, uMid, uTipC, uSnow; uniform float uNight, uOn;
+        uniform vec3 uKey, uDark, uMid, uTipC, uSnow; uniform float uOn;
         varying vec3 vN; varying float vTip, vAlong, vSeed, vOut, vD, vY;
         ${FOG}
         void main() {
@@ -244,12 +234,12 @@
           vec3 base = mix(uDark, uMid, .25 + .75 * max(vTip, 0.));
           base = mix(base, uTipC, max(vTip, 0.) * vAlong * (.25 + .45 * vSeed));
           if (vTip < 0.) base = vec3(.09, .045, .025);
-          float room = mix(1., .16, uNight);
+          float room = .16;
           vec3 c = base * (key * 1.9 + .22) * room;
           c += base * vec3(1., .3, .24) * .5 * (1. - n.y) * room;
-          c += (base * 2.2 + vec3(.02, .008, .0)) * vec3(1., .66, .26) * uOn * (.28 + .3 * uNight) * smoothstep(.4, .9, vOut);
+          c += (base * 2.2 + vec3(.02, .008, .0)) * vec3(1., .66, .26) * uOn * .58 * smoothstep(.4, .9, vOut);
           float snow = smoothstep(.62, 1.05, n.y + vSeed * .42 - .1) * smoothstep(.35, .85, vAlong) * smoothstep(-.1, .5, vTip);
-          vec3 sc = uSnow * (.42 + key * .62) * mix(1., .2, uNight) + vec3(1., .62, .3) * uOn * .1;
+          vec3 sc = uSnow * (.42 + key * .62) * .2 + vec3(1., .62, .3) * uOn * .1;
           c = mix(c, sc, snow * .78);
           c *= mix(.1, 1., open);
           gl_FragColor = vec4(fogged(c, vD), 1.);
@@ -321,7 +311,7 @@
         transparent: true, depthWrite: false, blending: T.CustomBlending, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcAlphaFactor,
         uniforms: { ...U, uTex: { value: glowTex }, uC: { value: col(COLORS.light) } },
         vertexShader: `
-          attribute float aSeed; uniform float uTime, uOn, uPx, uNight; varying float vA; varying float vD;
+          attribute float aSeed; uniform float uTime, uOn, uPx; varying float vA; varying float vD;
           void main() {
             vec4 v = viewMatrix * vec4(position, 1.0);
             v.z += .22;
@@ -329,7 +319,7 @@
             vA = on * (.62 + .38 * sin(uTime * (1. + aSeed * 2.2) + aSeed * 40.));
             vD = -v.z;
             gl_Position = projectionMatrix * v;
-            gl_PointSize = uPx * (.62 + .3 * uNight) * (.8 + aSeed * .5) / vD;
+            gl_PointSize = uPx * .92 * (.8 + aSeed * .5) / vD;
           }`,
         fragmentShader: `
           uniform sampler2D uTex; uniform vec3 uC; varying float vA; varying float vD;
@@ -360,7 +350,7 @@
       const g = new T.BufferGeometry();
       g.setAttribute('position', new T.Float32BufferAttribute(front, 3));
       g.computeVertexNormals();
-      const m = new T.Mesh(g, new T.MeshPhysicalMaterial({ color: '#ffc252', metalness: 1, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.1, emissive: '#ff9d2e', emissiveIntensity: 0.35, side: T.DoubleSide, envMapIntensity: 1.5 }));
+      const m = new T.Mesh(g, new T.MeshPhysicalMaterial({ color: '#ffc252', metalness: 1, roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.1, emissive: '#ffa638', emissiveIntensity: 0.95, side: T.DoubleSide, envMapIntensity: 3 }));
       star.add(m);
       star.position.y = TOP + 0.95;
       scene.add(star);
@@ -522,7 +512,7 @@
         vertexShader: `varying vec3 vP, vN; varying float vD;
           void main() { vP = position; vN = normal; vec4 v = viewMatrix * vec4(position, 1.); vD = -v.z; gl_Position = projectionMatrix * v; }`,
         fragmentShader: `
-          uniform vec3 uSnow, uKey; uniform float uNight, uOn; varying vec3 vP, vN; varying float vD;
+          uniform vec3 uSnow, uKey; uniform float uOn; varying vec3 vP, vN; varying float vD;
           ${FOG}
           void main() {
             float r = length(vP.xz), a = atan(vP.z, vP.x);
@@ -530,7 +520,7 @@
             float snow = 1. - smoothstep(edge - 1.7, edge + .5, r);
             float shade = smoothstep(1.6, 6.4, r);                                    // shadow under the branches
             vec3 c = uSnow * (.5 + .5 * max(dot(normalize(vN), uKey), 0.)) * mix(vec3(.34, .12, .15), vec3(1.), shade);
-            c = c * mix(1., .16, uNight) + vec3(1., .55, .2) * uOn * (.05 + .1 * uNight) * (1. - smoothstep(3., 7., r));
+            c = c * .16 + vec3(1., .55, .2) * uOn * .15 * (1. - smoothstep(3., 7., r));
             vec3 floor_ = uFog * mix(.8, 1., smoothstep(6., 16., r));
             gl_FragColor = vec4(fogged(mix(floor_, c, snow), vD), 1.);
             #include <colorspace_fragment>
@@ -541,7 +531,7 @@
     const loop = new T.TorusGeometry(0.16, 0.045, 8, 28);
     function present(w, h, d, paper, ribbon) {
       const box = new T.Group();
-      const pm = new T.MeshPhysicalMaterial({ color: paper, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 0.8 });
+      const pm = new T.MeshPhysicalMaterial({ color: paper, roughness: 0.42, clearcoat: 0.5, clearcoatRoughness: 0.3, envMapIntensity: 1.5 });
       const rm = new T.MeshPhysicalMaterial({ color: ribbon, roughness: 0.24, metalness: 0.35, clearcoat: 0.6, envMapIntensity: 1.1 });
       const part = (g, m, x, y, z, to = box) => { const q = new T.Mesh(g, m); q.position.set(x, y, z); to.add(q); return q; };
       part(new T.BoxGeometry(w, h, d), pm, 0, h / 2, 0);
@@ -592,7 +582,7 @@
 
     /* ---------- paper confetti from the present ---------- */
     const PAPER = 260;
-    const paper = new T.InstancedMesh(new T.PlaneGeometry(0.12, 0.19), new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: 0.45, envMapIntensity: 1.3 }), PAPER);
+    const paper = new T.InstancedMesh(new T.PlaneGeometry(0.12, 0.19), new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: 0.45, envMapIntensity: 4.2 }), PAPER);
     const bits = Array.from({ length: PAPER }, (_, i) => {
       paper.setColorAt(i, col(['#ffd27a', '#ffffff', '#ff4d5e', COLORS.linksy, COLORS.nulmis, COLORS.dragon][i % 6]));
       return { p: new T.Vector3(), v: new T.Vector3(), r: new T.Euler(), w: new T.Vector3() };
@@ -637,7 +627,7 @@
     }
 
     /* ---------- falling snow ---------- */
-    const flakes = small ? 420 : 900;
+    const flakes = small ? 260 : 520;
     {
       const p = new Float32Array(flakes * 3), s = new Float32Array(flakes);
       for (let i = 0; i < flakes; i++) { p.set([rnd(), rnd(), rnd()], i * 3); s[i] = rnd(); }
@@ -646,24 +636,25 @@
       g.setAttribute('aSeed', new T.BufferAttribute(s, 1));
       const m = new T.ShaderMaterial({
         transparent: true, depthWrite: false,
-        uniforms: { ...U, uTex: { value: glowTex }, uBox: { value: new T.Vector3(24, 18, 24) }, uCam: { value: camera.position } },
+        uniforms: { ...U, uTex: { value: glowTex }, uBox: { value: new T.Vector3(26, 10, 11.4) } },
         vertexShader: `
-          attribute float aSeed; uniform float uTime, uPx; uniform vec3 uBox, uCam; varying float vA;
+          attribute float aSeed; uniform float uTime, uPx; uniform vec3 uBox; varying float vA;
           void main() {
             vec3 w = position * uBox;
             w.y -= uTime * (.35 + aSeed * .5);
             w.x += sin(uTime * .5 + aSeed * 30.) * .5;
-            w = mod(w - uCam + uBox * .5, uBox) - uBox * .5 + uCam;      // a box of snow that follows the camera
-            vec4 v = viewMatrix * vec4(w, 1.);
-            float d = -v.z;
+            w.xy = mod(w.xy, uBox.xy) - uBox.xy * .5;
+            float d = .8 + w.z;
+            vec4 v = vec4(w.xy, -d, 1.);      // measured from the screen, not from the room: the mouse and the scroll never move it
             vA = smoothstep(.8, 2.6, d) * (1. - smoothstep(9., 12., d)) * (.45 + .5 * aSeed);
             gl_Position = projectionMatrix * v;
+            gl_Position.xy = vec2(projectionMatrix[0][0], projectionMatrix[1][1]) * w.xy;
             gl_PointSize = uPx * (.05 + .06 * aSeed) / max(d, .5);
           }`,
         fragmentShader: `
-          uniform float uNight; varying float vA;
+          varying float vA;
           void main() {
-            float a = smoothstep(.5, .12, length(gl_PointCoord - .5)) * vA * mix(1., .55, uNight);
+            float a = smoothstep(.5, .12, length(gl_PointCoord - .5)) * vA * .8;
             if (a < .01) discard;
             gl_FragColor = vec4(1., .97, .95, a);
           }`,
@@ -738,7 +729,7 @@
       tailGeo.attributes.position.needsUpdate = tailGeo.attributes.color.needsUpdate = true;
       spGeo.attributes.position.needsUpdate = spGeo.attributes.aA.needsUpdate = spGeo.attributes.aC.needsUpdate = true;
     }
-    const PALETTES = [['#ffcf70', '#fff0cf'], ['#ffffff', '#ffd27a'], ['#ffb27a', '#ffe9c4'], ['#b48bff', '#ffd2f3'], ['#6fd6ff', '#e2fbff']];   // the last two only show well in the dark
+    const PALETTES = [['#ffcf70', '#fff0cf'], ['#ffffff', '#ffd27a'], ['#ffb27a', '#ffe9c4'], ['#b48bff', '#ffd2f3'], ['#6fd6ff', '#e2fbff']];
     const ray = new T.Raycaster();
     const ndc = new T.Vector2();
     function firework(x, y, far) {           // x and y in screen units, -1 to 1
@@ -746,7 +737,7 @@
       ray.setFromCamera(ndc.set(x, y), camera);
       const at = ray.ray.at(far, new T.Vector3());
       const k = far / 38;
-      burst(at, PALETTES[Math.floor(Math.random() * (dark > 0.5 ? 5 : 3))], small ? 130 : 220, 8.5 * k, 2.2 * k, 1.9);
+      burst(at, PALETTES[Math.floor(Math.random() * PALETTES.length)], small ? 130 : 220, 8.5 * k, 2.2 * k, 1.9);
     }
 
     /* =======================================================
@@ -861,7 +852,7 @@
       else firework(e.clientX / W * 2 - 1, -(e.clientY / H * 2 - 1), view.dist + (view.dist > 20 ? 6 : 1.5));
     });
 
-    let dark = 0, darkTo = 0, last = 0, lastPlace = 0, auto = 1.6, slow = 0, frames = 0;
+    let last = 0, lastPlace = 0, auto = 1.6, slow = 0, frames = 0;
     function step(now) {
       requestAnimationFrame(step);
       if (document.hidden) { last = now; return; }
@@ -874,20 +865,14 @@
       place += (whereAmI() - place) * k;
       mouse.sx += (mouse.x - mouse.sx) * (reduced ? 0 : 1 - Math.exp(-dt * 3));
       mouse.sy += (mouse.y - mouse.sy) * (reduced ? 0 : 1 - Math.exp(-dt * 3));
-      dark += (darkTo - dark) * (reduced ? 1 : 1 - Math.exp(-dt * 3.2));
       if (!reduced) {
         U.uTime.value += dt;
         U.uOn.value = Math.min(1, U.uOn.value + dt / 2.6);
       }
       const t = U.uTime.value;
-      U.uNight.value = dark;
-      fogColor.copy(room).lerp(roomNight, dark);
-      key.intensity = mix(2.6, 0.18, dark);
-      fill.intensity = mix(0.9, 0.12, dark);
-      scene.traverse(o => { if (o.material && o.material.envMapIntensity !== undefined) { const m = o.material; if (m.userData.env === undefined) m.userData.env = m.envMapIntensity; m.envMapIntensity = m.userData.env * mix(1, 0.3, dark); } });
       star.rotation.y = view.cam + Math.sin(t * 0.6) * 0.35;
       const lit = Math.max(0, U.uOn.value * 6 - 5);
-      starGlow.material.opacity = lit * (0.55 + 0.06 * Math.sin(t * 2.1) + dark * 0.2);
+      starGlow.material.opacity = lit * (0.55 + 0.06 * Math.sin(t * 2.1) + 0.2);
 
       aim();
       const speed = (place - lastPlace) / Math.max(dt, 0.001);
@@ -947,6 +932,8 @@
     if (document.fonts) document.fonts.ready.then(resize);
     addEventListener('load', resize);
     canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); document.documentElement.classList.add('no3d'); $$('.in').forEach(n => { n.style.opacity = ''; n.classList.remove('away'); }); });
+    const dimmed = new Set();                // shiny things reflect less in a dark room
+    scene.traverse(o => { if (o.material && o.material.envMapIntensity !== undefined && !dimmed.has(o.material)) { dimmed.add(o.material); o.material.envMapIntensity *= 0.36; } });
     resize();
     place = lastPlace = whereAmI();
     requestAnimationFrame(t => { last = t; step(t); });
@@ -960,7 +947,6 @@
         if (reduced) { o.uA.value = tex; o.uAsp.value.x = o.uAsp.value.y; } else o.uMix.value = 0.001;
         needs = true;
       },
-      night(on) { darkTo = on ? 1 : 0; needs = true; },
       present() {
         if (!gift.userData.open) gift.userData.open = true;
         if (reduced) { gift.userData.pop = 1; needs = true; }
